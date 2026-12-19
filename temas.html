@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temas da Bíblia - Bíblia Sagrada Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .alfabeto-barra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn-letra {
+      background: #ffffff;
+      border: 1px solid var(--border-gray);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-letra:hover,
+    .btn-letra.ativa {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+    .lista-temas-lidos {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lista-temas-lidos a {
+      color: var(--blue-link);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+    .lista-temas-lidos a:hover {
+      text-decoration: underline;
+      color: var(--blue-hover);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-gray);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+    .newsletter-form button {
+      background-color: var(--orange);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .newsletter-form button:hover {
+      background-color: var(--orange-hover);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <span class="logo-top">Bíblia<span>on</span></span>
+        <span class="logo-sub">Bíblia Sagrada Online</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="antigo-testamento.html">Antigo Testamento</a></li>
+          <li><a href="novo-testamento.html">Novo Testamento</a></li>
+          <li><a href="index.html">Versículos</a></li>
+          <li><a href="temas.html" class="active">Temas</a></li>
+          <li><a href="doar.html" class="btn-doar">Doar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <main>
+      <p class="breadcrumb">Bíblia</p>
+      <h1>Temas da Bíblia</h1>
+      <p class="subtitle">Encontre passagens bíblicas organizadas por assunto para cada momento da sua vida.</p>
+
+      <section class="card">
+        <div class="card-body">
+          <h2 style="margin-bottom:12px;">Buscar por Letra</h2>
+          <div id="barra-alfabeto" class="alfabeto-barra"></div>
+          <p id="status-filtro" style="font-size: 0.85rem; color: var(--text-muted);">Exibindo todos os temas disponíveis.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-body">
+          <h2 style="margin-bottom:12px;">Os Mais Lidos</h2>
+          <ul class="lista-temas-lidos">
+            <li><a href="#tema-gratidao">Versículos de gratidão</a></li>
+            <li><a href="#tema-familia">Versículos sobre família</a></li>
+            <li><a href="#tema-amor">Versículos sobre Amor</a></li>
+            <li><a href="#tema-oracao">Versículos sobre Oração</a></li>
+            <li><a href="#tema-amor-deus">Versículos sobre o Amor de Deus</a></li>
+            <li><a href="#tema-missoes">Versículos sobre missões</a></li>
+            <li><a href="#tema-confiar">Versículos sobre confiar em Deus</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="grid-2" id="lista-cards-temas">
+        <div class="card card-tema" id="tema-fe" data-letra="F">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Fé e Confiança</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Passagens sobre confiar nas promessas de Deus mesmo sem enxergar o caminho inteiro.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tema" id="tema-amor" data-letra="A">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Amor e Perdão</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Textos que falam sobre paciência, bondade, compaixão e reconciliação.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tema" id="tema-forca" data-letra="F">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Força e Coragem</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Palavras de ânimo para enfrentar dias difíceis com segurança em Deus.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tema" id="tema-paz" data-letra="P">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Paz e Descanso</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Mensagens sobre tranquilidade interior e descanso espiritual em Cristo.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tema" id="tema-gratidao" data-letra="G">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Gratidão</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Versículos para reconhecer as bênçãos diárias e cultivar um coração grato.
+            </p>
+          </div>
+        </div>
+        <div class="card card-tema" id="tema-familia" data-letra="F">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Família</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Orientações bíblicas sobre união, respeito, cuidado e sabedoria dentro de casa.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tema" id="tema-oracao" data-letra="O">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Oração</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Passagens sobre conversar com Deus com sinceridade, constância e expectativa.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tema" id="tema-amor-deus" data-letra="A">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Amor de Deus</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Textos que destacam a fidelidade, a graça e o cuidado constante de Deus.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tema" id="tema-missoes" data-letra="M">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Missões</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Chamados e reflexões sobre compartilhar esperança e servir ao próximo.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tema" id="tema-confiar" data-letra="C">
+          <div class="card-body">
+            <h3 style="margin-bottom: 8px;">Confiar em Deus</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Versículos para entregar ansiedades e descansar na direção do Senhor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside>
+      <div class="sidebar-card caminhando-card" style="text-align: center;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Caminhando Juntos</h3>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">
+          Seguir Jesus não é uma teoria. É um caminho. Venha, vamos caminhar com Ele... juntos!
+        </p>
+        <form class="newsletter-form" onsubmit="inscreverNewsletter(event)">
+          <input type="email" id="email-newsletter" placeholder="Digite seu e-mail..." required />
+          <button type="submit">Inscreva-se</button>
+        </form>
+        <p id="msg-newsletter" style="font-size: 0.8rem; margin-top: 8px; color: var(--orange-hover); font-weight: 600;"></p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p><strong>Bíbliaon</strong> - Bíblia Sagrada Online</p>
+    <p style="margin-top: 8px;">
+      <a href="index.html">Início</a>
+      <a href="antigo-testamento.html">Antigo Testamento</a>
+      <a href="novo-testamento.html">Novo Testamento</a>
+      <a href="temas.html">Temas</a>
+      <a href="doar.html">Apoiar</a>
+    </p>
+  </footer>
+
+  <script>
+    const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const barra = document.getElementById("barra-alfabeto");
+
+    function criarBotaoLetra(rotulo, valor, ativoInicial) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-letra" + (ativoInicial ? " ativa" : "");
+      btn.innerText = rotulo;
+      btn.onclick = function () {
+        document.querySelectorAll(".btn-letra").forEach(function (b) {
+          b.classList.remove("ativa");
+        });
+        btn.classList.add("ativa");
+        filtrarPorLetra(valor);
+      };
+      barra.appendChild(btn);
+    }
+
+    letras.forEach(function (letra) {
+      criarBotaoLetra(letra, letra, false);
+    });
+    criarBotaoLetra("TODOS", "TODOS", true);
+
+    function filtrarPorLetra(letraSelecionada) {
+      const cards = document.querySelectorAll(".card-tema");
+      let visiveis = 0;
+      cards.forEach(function (card) {
+        const letraCard = card.getAttribute("data-letra");
+        if (letraSelecionada === "TODOS" || letraCard === letraSelecionada) {
+          card.style.display = "block";
+          visiveis++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      const status = document.getElementById("status-filtro");
+      if (letraSelecionada === "TODOS") {
+        status.innerText = "Exibindo todos os temas disponíveis.";
+      } else if (visiveis > 0) {
+        status.innerText = "Mostrando " + visiveis + " tema(s) com a letra " + letraSelecionada + ".";
+      } else {
+        status.innerText = "Nenhum tema cadastrado com a letra " + letraSelecionada + " no momento.";
+      }
+    }
+
+    function inscreverNewsletter(event) {
+      event.preventDefault();
+      const input = document.getElementById("email-newsletter");
+      document.getElementById("msg-newsletter").innerText = "Inscrição registrada para " + input.value + "!";
+      input.value = "";
+    }
+  </script>
+</body>
+</html>

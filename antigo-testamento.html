@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigo Testamento - Bíblia Sagrada Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    main h1 {
+      font-family: Georgia, Times, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 2.1rem;
+      color: #333333;
+    }
+    main .subtitle {
+      font-family: "Segoe UI", Roboto, "Liberation Sans", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.52;
+    }
+    .grid-4-livros {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .grid-4-livros {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .grid-4-livros {
+        grid-template-columns: 1fr;
+      }
+    }
+    .coluna-livros h3 {
+      font-family: Georgia, Times, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #333333;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+    .lista-livros {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: "Segoe UI", Roboto, "Liberation Sans", Arial, sans-serif;
+    }
+    .lista-livros a {
+      text-decoration: none;
+      color: var(--blue-link);
+      font-size: 0.96rem;
+      font-weight: 400;
+    }
+    .lista-livros a:hover {
+      text-decoration: underline;
+      color: var(--blue-hover);
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-gray);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+    .newsletter-form button {
+      background-color: var(--orange);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .newsletter-form button:hover {
+      background-color: var(--orange-hover);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <span class="logo-top">Bíblia<span>on</span></span>
+        <span class="logo-sub">Bíblia Sagrada Online</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="antigo-testamento.html" class="active">Antigo Testamento</a></li>
+          <li><a href="novo-testamento.html">Novo Testamento</a></li>
+          <li><a href="index.html">Versículos</a></li>
+          <li><a href="temas.html">Temas</a></li>
+          <li><a href="doar.html" class="btn-doar">Doar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <main>
+      <p class="breadcrumb">Bíblia</p>
+      <h1>Antigo Testamento</h1>
+      <p class="subtitle">O Antigo Testamento, também conhecido como Velho Testamento, é a primeira parte da Bíblia Cristã. É constituído por 39 livros.</p>
+
+      <section class="card">
+        <div class="card-body">
+          <h2 style="margin-bottom:14px;">Livros do Antigo Testamento</h2>
+          <div class="grid-4-livros">
+            <div class="coluna-livros">
+              <h3>Pentateuco</h3>
+              <ul class="lista-livros">
+                <li><a href="#">Gênesis</a></li>
+                <li><a href="#">Êxodo</a></li>
+                <li><a href="#">Levítico</a></li>
+                <li><a href="#">Números</a></li>
+                <li><a href="#">Deuteronômio</a></li>
+              </ul>
+            </div>
+            <div class="coluna-livros">
+              <h3>Livros Históricos</h3>
+              <ul class="lista-livros">
+                <li><a href="#">Josué</a></li>
+                <li><a href="#">Juízes</a></li>
+                <li><a href="#">Rute</a></li>
+                <li><a href="#">1 Samuel</a></li>
+                <li><a href="#">2 Samuel</a></li>
+                <li><a href="#">1 Reis</a></li>
+                <li><a href="#">2 Reis</a></li>
+                <li><a href="#">1 Crônicas</a></li>
+                <li><a href="#">2 Crônicas</a></li>
+                <li><a href="#">Esdras</a></li>
+                <li><a href="#">Neemias</a></li>
+                <li><a href="#">Ester</a></li>
+              </ul>
+            </div>
+            <div class="coluna-livros">
+              <h3>Livros Poéticos</h3>
+              <ul class="lista-livros">
+                <li><a href="#">Jó</a></li>
+                <li><a href="#">Salmos</a></li>
+                <li><a href="#">Provérbios</a></li>
+                <li><a href="#">Eclesiastes</a></li>
+                <li><a href="#">Cânticos</a></li>
+              </ul>
+            </div>
+            <div class="coluna-livros">
+              <h3>Livros Proféticos</h3>
+              <ul class="lista-livros">
+                <li><a href="#">Isaías</a></li>
+                <li><a href="#">Jeremias</a></li>
+                <li><a href="#">Lamentações</a></li>
+                <li><a href="#">Ezequiel</a></li>
+                <li><a href="#">Daniel</a></li>
+                <li><a href="#">Oséias</a></li>
+                <li><a href="#">Joel</a></li>
+                <li><a href="#">Amós</a></li>
+                <li><a href="#">Obadias</a></li>
+                <li><a href="#">Jonas</a></li>
+                <li><a href="#">Miquéias</a></li>
+                <li><a href="#">Naum</a></li>
+                <li><a href="#">Habacuque</a></li>
+                <li><a href="#">Sofonias</a></li>
+                <li><a href="#">Ageu</a></li>
+                <li><a href="#">Zacarias</a></li>
+                <li><a href="#">Malaquias</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <div class="sidebar-card caminhando-card" style="text-align: center;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Caminhando Juntos</h3>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">
+          Seguir Jesus não é uma teoria. É um caminho. Venha, vamos caminhar com Ele... juntos!
+        </p>
+        <form class="newsletter-form" onsubmit="inscreverNewsletter(event)">
+          <input type="email" id="email-newsletter" placeholder="Digite seu e-mail..." required />
+          <button type="submit">Inscreva-se</button>
+        </form>
+        <p id="msg-newsletter" style="font-size: 0.8rem; margin-top: 8px; color: var(--orange-hover); font-weight: 600;"></p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p><strong>Bíbliaon</strong> - Bíblia Sagrada Online</p>
+    <p style="margin-top: 8px;">
+      <a href="index.html">Início</a>
+      <a href="antigo-testamento.html">Antigo Testamento</a>
+      <a href="novo-testamento.html">Novo Testamento</a>
+      <a href="temas.html">Temas</a>
+      <a href="doar.html">Apoiar</a>
+    </p>
+  </footer>
+
+  <script>
+    function inscreverNewsletter(event) {
+      event.preventDefault();
+      const input = document.getElementById("email-newsletter");
+      document.getElementById("msg-newsletter").innerText = "Inscrição registrada para " + input.value + "!";
+      input.value = "";
+    }
+  </script>
+</body>
+</html>                                                                             

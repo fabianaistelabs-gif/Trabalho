@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apoie o Bíbliaon - Bíblia Sagrada Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .doar-page-wrap {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+    .doar-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) {
+      .doar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .doar-hero-card {
+      background: linear-gradient(135deg, #27303f, #1a202c);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid var(--border-gray);
+    }
+    .doar-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #f3a469;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .doar-hero-card h1 {
+      color: #ffffff;
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .doar-depoimento {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--orange);
+      padding: 16px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .doar-painel {
+      background: var(--bg-white);
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .tipo-oferta-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-oferta {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gray);
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+    .tab-oferta.ativa {
+      background: var(--bg-peach);
+      border-color: var(--orange);
+      color: var(--orange-hover);
+    }
+    .valores-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .valor-box {
+      background: #ffffff;
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .valor-box.selecionado {
+      border-color: var(--orange);
+      background: var(--bg-peach-soft);
+    }
+    .valor-preco {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      display: block;
+    }
+    .valor-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .campos-oferta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .campos-oferta input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+    .btn-pix {
+      width: 100%;
+      margin-top: 14px;
+      background-color: var(--orange);
+      color: #ffffff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-pix:hover {
+      background-color: var(--orange-hover);
+    }
+    .historias-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .historias-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .historia-item {
+      background-color: #f9fafb;
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+    .faq-bloco {
+      border-bottom: 1px solid var(--border-gray);
+      padding: 12px 0;
+    }
+    .faq-bloco:last-child {
+      border-bottom: none;
+    }
+    .faq-q {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #1f242b;
+      margin-bottom: 4px;
+    }
+    .faq-a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <span class="logo-top">Bíblia<span>on</span></span>
+        <span class="logo-sub">Bíblia Sagrada Online</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="antigo-testamento.html">Antigo Testamento</a></li>
+          <li><a href="novo-testamento.html">Novo Testamento</a></li>
+          <li><a href="index.html">Versículos</a></li>
+          <li><a href="temas.html">Temas</a></li>
+          <li><a href="doar.html" class="btn-doar active">Doar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doar-page-wrap">
+    <p class="breadcrumb">Bíblia</p>
+
+    <div class="doar-grid">
+      <section class="doar-hero-card">
+        <div class="doar-kicker">Apoie a Missão</div>
+        <h1>Hoje, alguém vai abrir o devocional de graça porque você apoiou.</h1>
+        <p style="color: #e2e8f0; font-size: 0.98rem; margin-bottom: 12px;">
+          O devocional, a Bíblia e os versículos são gratuitos para todos os dias. Quem pode apoiar ajuda a manter esse espaço aberto.
+        </p>
+        <p style="font-weight: 700; color: #f3a469; font-size: 0.95rem;">
+          7.274 pessoas já apoiam o Bíbliaon.
+        </p>
+        <div class="doar-depoimento">
+          <p style="font-style: italic;">"Todos os dias, antes de dormir, a leitura diária me traz paz e reflexão."</p>
+          <p style="margin-top: 8px; font-weight: 700; font-size: 0.85rem;">AV - Angélica Vargas</p>
+        </div>
+      </section>
+
+      <aside class="doar-painel">
+        <div class="tipo-oferta-tabs">
+          <button type="button" id="tab-unica" class="tab-oferta" onclick="selecionarFrequencia('Oferta Única')">Oferta Única</button>
+          <button type="button" id="tab-mensal" class="tab-oferta ativa" onclick="selecionarFrequencia('Oferta Mensal')">Oferta Mensal</button>
+        </div>
+
+        <div class="valores-grid">
+          <button type="button" class="valor-box selecionado" onclick="selecionarValor(this, 'R$ 10')">
+            <span class="valor-preco">R$ 10</span>
+            <span class="valor-desc">1 ano de acesso para 120 pessoas</span>
+          </button>
+          <button type="button" class="valor-box" onclick="selecionarValor(this, 'R$ 20')">
+            <span class="valor-preco">R$ 20</span>
+            <span class="valor-desc">1 ano de acesso para 240 pessoas</span>
+          </button>
+          <button type="button" class="valor-box" onclick="selecionarValor(this, 'R$ 100')">
+            <span class="valor-preco">R$ 100</span>
+            <span class="valor-desc">1 ano de acesso para 1200 pessoas</span>
+          </button>
+          <button type="button" class="valor-box" onclick="selecionarValor(this, 'Outro valor')">
+            <span class="valor-preco">R$</span>
+            <span class="valor-desc">Clique aqui para outro valor</span>
+          </button>
+        </div>
+        <form onsubmit="enviarOferta(event)">
+          <p style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">Quer receber o recibo? Deixe seus dados (opcional):</p>
+          <div class="campos-oferta">
+            <input type="text" id="nome-oferta" placeholder="Nome" />
+            <input type="email" id="email-oferta" placeholder="Email (opcional)" />
+          </div>
+          <button type="submit" class="btn-pix">Fazer oferta com PIX</button>
+          <p id="status-oferta" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: var(--orange-hover);"></p>
+        </form>
+      </aside>
+    </div>
+
+    <section class="card">
+      <div class="card-body">
+        <h2>O Impacto da Sua Contribuição &amp; Histórias de Transformação</h2>
+        <p class="subtitle" style="margin-bottom:10px;">Relatos de quem acompanha o conteúdo diariamente.</p>
+        <div class="historias-grid">
+          <div class="historia-item">
+            <p>"A leitura diária tem sido um ponto de paz e apoio em dias corridos."</p>
+            <strong style="display:block; margin-top:8px; font-size:0.82rem;">LS - Leandro Santos</strong>
+          </div>
+          <div class="historia-item">
+            <p>"Começar o dia com uma passagem bíblica ajuda a manter o foco e a esperança."</p>
+            <strong style="display:block; margin-top:8px; font-size:0.82rem;">DB - Débora Batista</strong>
+          </div>
+          <div class="historia-item">
+            <p>"Ter acesso rápido à Bíblia e aos versículos facilita a leitura em família."</p>
+            <strong style="display:block; margin-top:8px; font-size:0.82rem;">EBS - Edson Sorriso Santana</strong>
+          </div>
+          <div class="historia-item">
+            <p>"Uma palavra simples no fim do dia ajuda a descansar a mente e renovar as forças."</p>
+            <strong style="display:block; margin-top:8px; font-size:0.82rem;">JC - Junior Christian</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <h2>Perguntas frequentes</h2>
+        <div class="faq-bloco">
+          <div class="faq-q">Por que contribuir para o Bíbliaon?</div>
+          <p class="faq-a">Sua contribuição ajuda a manter o devocional, os versículos e a leitura gratuitos todos os dias.</p>
+        </div>
+        <div class="faq-bloco">
+          <div class="faq-q">Que método de pagamento posso usar para fazer uma oferta?</div>
+          <p class="faq-a">Você pode escolher oferta única ou mensal e simular ou conectar seu meio de pagamento PIX.</p>
+        </div>
+        <div class="faq-bloco">
+          <div class="faq-q">Como funcionam as ofertas mensais?</div>
+          <p class="faq-a">Ajudam a sustentar continuamente a publicação diária e o alcance do projeto.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Bíbliaon</strong> - Bíblia Sagrada Online</p>
+    <p style="margin-top: 8px;">
+      <a href="index.html">Início</a>
+      <a href="antigo-testamento.html">Antigo Testamento</a>
+      <a href="novo-testamento.html">Novo Testamento</a>
+      <a href="temas.html">Temas</a>
+      <a href="doar.html">Apoiar</a>
+    </p>
+  </footer>
+
+  <script>
+    let frequenciaAtual = "Oferta Mensal";
+    let valorAtual = "R$ 10";
+
+    function selecionarFrequencia(tipo) {
+      frequenciaAtual = tipo;
+      document.getElementById("tab-unica").classList.toggle("ativa", tipo === "Oferta Única");
+      document.getElementById("tab-mensal").classList.toggle("ativa", tipo === "Oferta Mensal");
+    }
+
+    function selecionarValor(elemento, valor) {
+      valorAtual = valor;
+      document.querySelectorAll(".valor-box").forEach(function (btn) {
+        btn.classList.remove("selecionado");
+      });
+      elemento.classList.add("selecionado");
+    }
+
+    function enviarOferta(event) {
+      event.preventDefault();
+      const nome = document.getElementById("nome-oferta").value.trim() || "Apoiador(a)";
+      document.getElementById("status-oferta").innerText =
+        "Simulação registrada: " + frequenciaAtual + " (" + valorAtual + ") para " + nome + ".";
+    }
+  </script>
+</body>
+</html>

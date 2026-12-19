@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Versículo do Dia - Bíblia Sagrada Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html#versiculo-de-hoje" class="logo">
+        <span class="logo-top">Bíblia<span>on</span></span>
+        <span class="logo-sub">Bíblia Sagrada Online</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="antigo-testamento.html">Antigo Testamento</a></li>
+          <li><a href="novo-testamento.html">Novo Testamento</a></li>
+          <li><a href="versiculos.html">Versículos</a></li>
+          <li>
+            <a href="index.html#versiculo-de-hoje" class="active" id="link-inspiracao-diaria">Inspiração Diária</a>
+            <div class="dropdown-menu" id="menu-inspiracao-diaria">
+              <a href="index.html#versiculo-de-hoje">Versículo do Dia</a>
+              <a href="index.html#versiculo-de-hoje">Palavra do Dia</a>
+              <a href="index.html#versiculo-de-hoje">Salmo do Dia</a>
+              <a href="temas.html">Devocional Diário</a>
+              <a href="temas.html">Oração do Dia</a>
+            </div>
+          </li>
+          <li>
+            <a href="temas.html">Mais</a>
+            <div class="dropdown-menu">
+              <a href="temas.html">10 Mandamentos</a>
+              <a href="temas.html">Estudos Bíblicos</a>
+              <a href="temas.html">Esboços de Pregação</a>
+              <a href="temas.html">Temas</a>
+              <a href="temas.html">Planos de Leitura</a>
+              <a href="index.html">Pergunte à Bíblia</a>
+              <a href="temas.html">Termo Bíblico</a>
+            </div>
+          </li>
+          <li><a href="doar.html" class="btn-doar">Doar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <main>
+      <p class="breadcrumb">Bíblia</p>
+      <h1>Versículo do Dia</h1>
+      <p class="subtitle">Diariamente um versículo ou passagem bíblica para melhorar e inspirar o seu dia.</p>
+
+      <section class="verso-box" id="versiculo-de-hoje">
+        <div class="verso-header">
+          <div>
+            <div class="verso-titulo">Versículo de Hoje</div>
+            <span class="data-label">Sábado, 19 de dezembro de 2026</span>
+          </div>
+          <button type="button" class="btn-like" id="btn-ouvir">Ouvir</button>
+        </div>
+        <p class="verso-texto">
+          O Senhor, o Soberano, é a minha força; ele faz os meus pés como os do cervo; faz-me andar em lugares altos. Para o mestre de música. Para os meus instrumentos de cordas.
+        </p>
+        <a href="versiculos.html" class="verso-ref">Habacuque 3:19</a>
+
+        <div class="verso-actions">
+          <div>
+            <span class="feedback-inline">Gostou?</span>
+            <button type="button" class="btn-like" id="btn-like-sim">Sim (<span id="likes-count">100</span>)</button>
+            <button type="button" class="btn-like" id="btn-like-nao">Não</button>
+            <span id="msg-curtir" class="feedback-inline"></span>
+          </div>
+          <div class="social-round-group">
+            <button type="button" class="btn-social-circle btn-fb" id="btn-fb">f</button>
+            <button type="button" class="btn-social-circle btn-wa" id="btn-wa">W</button>
+            <span id="msg-compartilhar" class="feedback-inline"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-biblia-box">
+        <div class="chat-header-label">Vá mais fundo</div>
+        <div id="area-conversa" hidden>
+          <div id="bolha-pergunta" class="chat-user-bubble"></div>
+          <div id="bolha-resposta" class="chat-bot-bubble"></div>
+          <div class="feedback-inline">
+            Esta resposta foi útil?
+            <button type="button" class="feedback-btn" id="btn-fb-util">Sim</button>
+            <button type="button" class="feedback-btn" id="btn-fb-naoutil">Não</button>
+            <span id="feedback-resposta"></span>
+          </div>
+        </div>
+        <div id="lista-sugestoes" class="chat-sugestoes">
+          <button type="button" class="btn-sugestao-pill" data-chave="significado">O que este versículo significa?</button>
+          <button type="button" class="btn-sugestao-pill" data-chave="cervo">O que significa ter "pés como os do cervo" na vida cristã?</button>
+          <button type="button" class="btn-sugestao-pill" data-chave="aplicar">Como podemos aplicar essa força do Senhor em desafios atuais?</button>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="input-pergunta-verso" placeholder="Pergunte sobre este versículo..." />
+          <button type="button" class="btn-enviar-chat" id="btn-enviar-chat">Enviar</button>
+        </div>
+        <p class="chat-footer-note" id="aviso-limite">Restam 3 conversas hoje</p>
+      </section>
+
+      <section class="card" id="secao-inspiracao">
+        <div class="card-body">
+          <h2>Precisa de mais inspiração?</h2>
+          <p class="subtitle subtitle-compact" id="pergunta-inspiracao">Quer ver um versículo da Bíblia agora?</p>
+          <div id="box-aleatorio" class="box-aleatorio-resultado" hidden></div>
+          <button type="button" class="btn-primary" id="btn-novo-verso">Ver versículo da Bíblia</button>
+          <p class="inspiracao-frase">
+            Sempre que apertar esse botão, verá um versículo aleatório para você se inspirar e conhecer mais da Bíblia.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-body">
+          <div class="termometro-banner-amarelo">♥ Termômetro espiritual</div>
+          <p class="termometro-pergunta">Como está seu relacionamento com Deus hoje?</p>
+          <p class="termometro-sub">Mova o indicador abaixo — Nível atual: <strong id="nivel-texto">3/5 (Equilibrado)</strong></p>
+
+          <input type="range" id="range-indicador" min="1" max="5" value="3" aria-label="Nível do relacionamento com Deus" />
+
+          <div class="caixa-amarela-suave">
+            <div class="caixa-topo-row">
+              <span><strong>Olá, visitante!</strong> 🙏</span>
+              <span id="texto-periodo" class="feedback-inline">Últimos 7 dias</span>
+            </div>
+            <div class="dias-quadrados-row" id="dias-quadrados">
+              <div class="dia-item">
+                <button type="button" class="dia-quadradinho" data-info="2026/12/19 sem momentos registrados" title="2026/12/19 sem momentos registrados" aria-label="2026/12/19 sem momentos registrados">19</button>
+                <span class="dia-legenda-hoje">hoje</span>
+              </div>
+              <div class="dia-item">
+                <button type="button" class="dia-quadradinho" data-info="2026/12/18 sem momentos registrados" title="2026/12/18 sem momentos registrados" aria-label="2026/12/18 sem momentos registrados">18</button>
+              </div>
+              <div class="dia-item">
+                <button type="button" class="dia-quadradinho" data-info="2026/12/17 sem momentos registrados" title="2026/12/17 sem momentos registrados" aria-label="2026/12/17 sem momentos registrados">17</button>
+              </div>
+              <div class="dia-item">
+                <button type="button" class="dia-quadradinho" data-info="2026/12/16 sem momentos registrados" title="2026/12/16 sem momentos registrados" aria-label="2026/12/16 sem momentos registrados">16</button>
+              </div>
+              <div class="dia-item">
+                <button type="button" class="dia-quadradinho" data-info="2026/12/15 sem momentos registrados" title="2026/12/15 sem momentos registrados" aria-label="2026/12/15 sem momentos registrados">15</button>
+              </div>
+              <div class="dia-item">
+                <button type="button" class="dia-quadradinho" data-info="2026/12/14 sem momentos registrados" title="2026/12/14 sem momentos registrados" aria-label="2026/12/14 sem momentos registrados">14</button>
+              </div>
+              <div class="dia-item">
+                <button type="button" class="dia-quadradinho" data-info="2026/12/13 sem momentos registrados" title="2026/12/13 sem momentos registrados" aria-label="2026/12/13 sem momentos registrados">13</button>
+              </div>
+            </div>
+          </div>
+          <p id="msg-dia-quadradinho" class="feedback-inline msg-abencoar"></p>
+
+          <div class="abencoar-box">
+            <strong class="abencoar-titulo">Quem você vai abençoar hoje?</strong>
+            <div class="abencoar-grid">
+              <button type="button" class="btn-abencoar"><span>⛪</span><span>Irmãos</span></button>
+              <button type="button" class="btn-abencoar"><span>💛</span><span>Amigos</span></button>
+              <button type="button" class="btn-abencoar"><span>👨‍👩‍👧‍👦</span><span>Família</span></button>
+              <button type="button" class="btn-abencoar"><span>🤝</span><span>Colegas</span></button>
+            </div>
+            <p id="msg-abencoar" class="feedback-inline msg-abencoar"></p>
+          </div>
+        </div>
+      </section>
+      <section class="verso-box">
+        <div class="verso-titulo">Versículo de Ontem</div>
+        <p class="verso-texto">
+          Jesus se apresenta como a luz que ilumina o caminho e afasta a escuridão para quem o acompanha.
+        </p>
+        <a href="versiculos.html" class="verso-ref verso-ref-ontem">João 8:12</a>
+        <div class="verso-actions">
+          <span class="feedback-inline">Compartilhar:</span>
+          <div class="social-round-group">
+            <button type="button" class="btn-social-circle btn-fb" id="btn-ontem-fb">f</button>
+            <button type="button" class="btn-social-circle btn-wa" id="btn-ontem-wa">W</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="verso-box">
+        <div class="verso-titulo">Versículo de Anteontem</div>
+        <p class="verso-texto">
+          A passagem destaca o cuidado constante de Deus que guia e supre o que é necessário ao longo da caminhada.
+        </p>
+        <a href="versiculos.html" class="verso-ref verso-ref-ontem">Salmos 23:1</a>
+        <div class="verso-actions">
+          <span class="feedback-inline">Compartilhar:</span>
+          <div class="social-round-group">
+            <button type="button" class="btn-social-circle btn-fb" id="btn-anteontem-fb">f</button>
+            <button type="button" class="btn-social-circle btn-wa" id="btn-anteontem-wa">W</button>
+          </div>
+        </div>
+
+        <div id="secao-veja-tambem" class="veja-tambem-box">
+          <strong class="veja-tambem-titulo">Veja também:</strong>
+          <ul class="veja-tambem-lista">
+            <li><a href="index.html#versiculo-de-hoje">Palavra do Dia</a></li>
+            <li><a href="temas.html">Devocional Diário</a></li>
+            <li><a href="index.html#versiculo-de-hoje">Salmo do Dia</a></li>
+            <li><a href="temas.html">11 versículos para começar bem o dia</a></li>
+            <li><a href="versiculos.html">Versículos Bíblicos</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <div class="sidebar-card caminhando-card">
+        <h3>Caminhando Juntos</h3>
+        <p class="subtitle subtitle-lateral">Seguir Jesus não é uma teoria. É um caminho. Venha, vamos caminhar com Ele... juntos!</p>
+        <form class="newsletter-form" id="form-newsletter">
+          <input type="email" id="email-newsletter" placeholder="Digite seu e-mail..." required />
+          <button type="submit">Inscreva-se</button>
+        </form>
+        <p id="msg-newsletter" class="feedback-inline msg-newsletter"></p>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="breadcrumb">Leve o Devocional no Bolso</p>
+        <h3>Bíbliaon - Devocional Diário</h3>
+        <p class="feedback-inline">Bíblia em áudio - Versículo do dia</p>
+        <div class="app-stats-row">
+          <div><strong>4,9</strong><br /><span class="feedback-inline">Avaliações</span></div>
+          <div><strong>100 mil+</strong><br /><span class="feedback-inline">Downloads</span></div>
+          <div><strong>3+</strong><br /><span class="feedback-inline">Classificação</span></div>
+        </div>
+        <a href="doar.html" class="btn-primary">Google Play - App Store</a>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p><strong>Bíbliaon</strong> - Bíblia Sagrada Online</p>
+    <p>
+      <a href="versiculos.html">Versículos</a>
+      <a href="index.html#versiculo-de-hoje">Versículo do Dia</a>
+      <a href="antigo-testamento.html">Antigo Testamento</a>
+      <a href="novo-testamento.html">Novo Testamento</a>
+      <a href="temas.html">Temas</a>
+      <a href="doar.html">Doar</a>
+    </p>
+  </footer>
+
+  <script>
+    const linkInspiracao = document.getElementById("link-inspiracao-diaria");
+    const menuInspiracao = document.getElementById("menu-inspiracao-diaria");
+    if (linkInspiracao && menuInspiracao) {
+      linkInspiracao.addEventListener("click", (e) => {
+        if (window.matchMedia("(hover: none)").matches) {
+          e.preventDefault();
+          menuInspiracao.style.display =
+            menuInspiracao.style.display === "block" ? "none" : "block";
+        }
+      });
+    }
+
+    const respostas = {
+      significado: "A passagem expressa confiança em Deus como fonte de força e sustento mesmo em tempos difíceis.",
+      cervo: 'Ter "pés como os do cervo" simboliza firmeza, agilidade e segurança para avançar em caminhos difíceis.',
+      aplicar: "Podemos aplicar essa força confiando em Deus, meditando na Palavra, perseverando e caminhando em comunidade."
+    };
+
+    let restantes = 3;
+    function gastarConversa() {
+      if (restantes > 0) restantes--;
+      const aviso = document.getElementById("aviso-limite");
+      if (restantes > 1) aviso.textContent = "Restam " + restantes + " conversas hoje";
+      else if (restantes === 1) aviso.textContent = "Resta 1 conversa hoje";
+      else aviso.textContent = "Você usou as suas conversas de hoje. Volte amanhã.";
+    }
+
+    function mostrarResposta(pergunta, resposta) {
+      document.getElementById("area-conversa").hidden = false;
+      document.getElementById("bolha-pergunta").textContent = pergunta;
+      document.getElementById("bolha-resposta").textContent = resposta;
+      document.getElementById("feedback-resposta").textContent = "";
+      gastarConversa();
+    }
+
+    document.querySelectorAll(".btn-sugestao-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chave = btn.getAttribute("data-chave");
+        mostrarResposta(btn.textContent, respostas[chave] || respostas.significado);
+      });
+    });
+
+    function enviarPergunta() {
+      const input = document.getElementById("input-pergunta-verso");
+      const texto = input.value.trim();
+      if (!texto) return;
+      const lower = texto.toLowerCase();
+      let resp = respostas.significado;
+      if (lower.includes("cervo")) resp = respostas.cervo;
+      else if (lower.includes("aplicar") || lower.includes("força")) resp = respostas.aplicar;
+      mostrarResposta(texto, resp);
+      input.value = "";
+    }
+
+    document.getElementById("btn-enviar-chat").addEventListener("click", enviarPergunta);
+    document.getElementById("input-pergunta-verso").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") enviarPergunta();
+    });
+
+    const extras = [
+      { t: "Promessa de esperança e propósito no cuidado de Deus para o futuro.", r: "Jeremias 29:11" },
+      { t: "A presença de Deus fortalece e capacita para enfrentar cada desafio.", r: "Filipenses 4:13" },
+      { t: "O cuidado de Deus guia e oferece paz em cada etapa da jornada.", r: "Salmos 23:1" }
+    ];
+
+    let clicouInspiracao = false;
+    document.getElementById("btn-novo-verso").addEventListener("click", () => {
+      const item = extras[Math.floor(Math.random() * extras.length)];
+      const box = document.getElementById("box-aleatorio");
+      box.hidden = false;
+      box.innerHTML =
+        '<p class="verso-texto">' + item.t + '</p><span class="verso-ref verso-ref-inline">' + item.r + '</span>';
+      if (!clicouInspiracao) {
+        clicouInspiracao = true;
+        document.getElementById("pergunta-inspiracao").textContent = "Aqui está um versículo para você:";
+        document.getElementById("btn-novo-verso").textContent = "Ver novo versículo";
+      }
+    });
+
+    const rotulosNivel = {
+      1: "1/5 (Distante)",
+      2: "2/5 (Buscando)",
+      3: "3/5 (Equilibrado)",
+      4: "4/5 (Firme)",
+      5: "5/5 (Próximo)"
+    };
+
+    document.getElementById("range-indicador").addEventListener("input", (e) => {
+      const val = e.target.value;
+      document.getElementById("texto-periodo").textContent =
+        "Últimos 7 dias (Nível " + val + "/5)";
+      document.getElementById("nivel-texto").textContent = rotulosNivel[val] || (val + "/5");
+    });
+
+    document.querySelectorAll(".dia-quadradinho").forEach((quad) => {
+      const info = quad.getAttribute("data-info");
+      quad.addEventListener("mouseenter", () => {
+        document.getElementById("msg-dia-quadradinho").textContent = info;
+      });
+      quad.addEventListener("click", () => {
+        document.querySelectorAll(".dia-quadradinho").forEach((q) => q.classList.remove("ativo"));
+        quad.classList.add("ativo");
+        document.getElementById("msg-dia-quadradinho").textContent = info;
+      });
+    });
+
+    document.querySelectorAll(".btn-abencoar").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-abencoar").forEach((b) => b.classList.remove("ativo"));
+        btn.classList.add("ativo");
+        const nome = btn.lastElementChild ? btn.lastElementChild.textContent : btn.textContent.trim();
+        document.getElementById("msg-abencoar").textContent = "Selecionado hoje: " + nome + ".";
+      });
+    });
+
+    document.getElementById("btn-like-sim").addEventListener("click", () => {
+      const el = document.getElementById("likes-count");
+      el.textContent = String(Number(el.textContent) + 1);
+      document.getElementById("msg-curtir").textContent = "Obrigado por avaliar!";
+    });
+
+    document.getElementById("btn-like-nao").addEventListener("click", () => {
+      document.getElementById("msg-curtir").textContent = "Feedback registrado.";
+    });
+
+    document.getElementById("btn-fb").addEventListener("click", () => {
+      document.getElementById("msg-compartilhar").textContent = "Pronto para compartilhar no Facebook!";
+    });
+
+    document.getElementById("btn-wa").addEventListener("click", () => {
+      document.getElementById("msg-compartilhar").textContent = "Pronto para compartilhar no WhatsApp!";
+    });
+
+    document.getElementById("btn-ontem-fb").addEventListener("click", () => {
+      document.getElementById("msg-compartilhar").textContent = "Compartilhar João 8:12 no Facebook.";
+    });
+
+    document.getElementById("btn-ontem-wa").addEventListener("click", () => {
+      document.getElementById("msg-compartilhar").textContent = "Compartilhar João 8:12 no WhatsApp.";
+    });
+
+    document.getElementById("btn-anteontem-fb").addEventListener("click", () => {
+      document.getElementById("msg-compartilhar").textContent = "Compartilhar Salmos 23:1 no Facebook.";
+    });
+
+    document.getElementById("btn-anteontem-wa").addEventListener("click", () => {
+      document.getElementById("msg-compartilhar").textContent = "Compartilhar Salmos 23:1 no WhatsApp.";
+    });
+
+    document.getElementById("btn-fb-util").addEventListener("click", () => {
+      document.getElementById("feedback-resposta").textContent = "Marcado como útil.";
+    });
+
+    document.getElementById("btn-fb-naoutil").addEventListener("click", () => {
+      document.getElementById("feedback-resposta").textContent = "Marcado como não útil.";
+    });
+
+    document.getElementById("btn-ouvir").addEventListener("click", () => {
+      document.getElementById("msg-curtir").textContent = "Leitura em áudio simulada.";
+    });
+
+    document.getElementById("form-newsletter").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email-newsletter");
+      document.getElementById("msg-newsletter").textContent = "Inscrição registrada para " + email.value + "!";
+      email.value = "";
+    });
+  </script>
+</body>
+</html>
